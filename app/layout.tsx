@@ -22,7 +22,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `Laptop on Rent in Chennai | Hourly MacBook & Desktop Rental – ${site.name}`,
+    default: `Rental Laptop in Chennai | Laptop on Rent from ₹69/hr – ${site.name}`,
     template: `%s | ${site.name}`,
   },
   description: site.description,

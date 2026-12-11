@@ -2,10 +2,11 @@
 
 export const site = {
   name: "Rentalloop",
+  alternateNames: ["Rental Loop", "RentalLoop", "rentalloop.in"],
   legalName: "Rentalloop.",
   tagline: "Laptops on rent. By the hour, day, week or month.",
   description:
-    "Rent laptops, MacBooks, gaming laptops, desktops and workstations in Chennai. Hourly, daily, weekly and monthly plans, 4-hour delivery, free on-site support and GST billing.",
+    "Rental laptops in Chennai from ₹69/hour. Laptops, MacBooks, desktops and workstations on rent with 4-hour delivery, free setup and GST billing.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://rentalloop.in",
   phone: "+91 75500 94955",
   phoneHref: "tel:+917550094955",
