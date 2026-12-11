@@ -6,7 +6,7 @@ export const site = {
   tagline: "Laptops on rent. By the hour, day, week or month.",
   description:
     "Rent laptops, MacBooks, gaming laptops, desktops and workstations in Chennai. Hourly, daily, weekly and monthly plans, 4-hour delivery, free on-site support and GST billing.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.rentalloop.in",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://rentalloop.in",
   phone: "+91 75500 94955",
   phoneHref: "tel:+917550094955",
   whatsapp: "917550094955",
