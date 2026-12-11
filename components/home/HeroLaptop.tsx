@@ -127,7 +127,7 @@ function HeroCopy() {
         <span className="pulse" /> Hourly laptop rental in Chennai
       </p>
       <h1 id="hero-title" className="hero-title">
-        Rentalloop.
+        Laptop on rent in Chennai.
         <br />
         <em>Delivered in 4 hours.</em>
       </h1>

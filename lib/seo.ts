@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { site, type Product, type Location } from "./site";
+import { site, chennaiAreas, products, type Product, type Location, type Area } from "./site";
 
 export const abs = (path = "/") => new URL(path, site.url).toString();
 
@@ -68,6 +68,32 @@ export const organizationLd = () => ({
     opens: "09:00",
     closes: "20:00",
   },
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: site.phone,
+    contactType: "sales",
+    areaServed: "IN",
+    availableLanguage: ["English", "Tamil"],
+  },
+  areaServed: [
+    { "@type": "City", name: site.address.city },
+    ...chennaiAreas.map((a) => ({ "@type": "Place", name: `${a.name}, ${site.address.city}` })),
+  ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Laptop and computer rentals",
+    itemListElement: products.map((p) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: `${p.keyword} in ${site.address.city}`, url: abs(`/rentals/${p.slug}`) },
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        priceCurrency: "INR",
+        ...(p.hourly ? { price: p.hourly, unitCode: "HUR" } : { price: p.from, unitCode: "MON" }),
+      },
+    })),
+  },
+  slogan: site.tagline,
+  knowsAbout: ["Laptop rental", "MacBook rental", "Desktop rental", "Workstation rental", "Gaming laptop rental", "IT equipment rental", "Event laptop rental"],
   sameAs: Object.values(site.social),
 });
 
@@ -129,4 +155,14 @@ export const locationLd = (l: Location) => ({
   provider: { "@id": abs("/#business") },
   areaServed: { "@type": "City", name: l.city },
   url: abs(`/locations/${l.slug}`),
+});
+
+export const areaLd = (a: Area, l: Location) => ({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: `Laptop Rental in ${a.name}, ${l.city}`,
+  serviceType: "Laptop rental",
+  provider: { "@id": abs("/#business") },
+  areaServed: { "@type": "Place", name: `${a.name}, ${l.city}`, containedInPlace: { "@type": "City", name: l.city } },
+  url: abs(`/locations/${l.slug}/${a.slug}`),
 });

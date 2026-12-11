@@ -226,3 +226,26 @@ export const industries = [
   { title: "Media & Studios", text: "MacBook Pros and workstations for edit suites.", icon: "film" },
   { title: "Students & Freelancers", text: "Premium laptops from ₹69 an hour.", icon: "user" },
 ];
+
+/**
+ * Neighbourhood landing pages (/locations/chennai/<area>).
+ * Each note gives the page its own local context so it is not a copy of its siblings.
+ */
+export type Area = { slug: string; name: string; note: string; who: string; nearby: string[] };
+
+export const chennaiAreas: Area[] = [
+  { slug: "omr", name: "OMR", note: "Old Mahabalipuram Road is Chennai's IT corridor, lined with tech parks, startups and coworking spaces from Thoraipakkam to Siruseri.", who: "IT teams, startups and coworking members", nearby: ["sholinganallur", "perungudi", "siruseri"] },
+  { slug: "guindy", name: "Guindy", note: "Guindy's industrial estate and business district hosts manufacturing offices, corporate parks and training centres close to the airport and Kathipara junction.", who: "corporate offices, training centres and industrial units", nearby: ["velachery", "t-nagar", "adyar"] },
+  { slug: "t-nagar", name: "T. Nagar", note: "T. Nagar is one of Chennai's busiest commercial hubs, full of retail headquarters, agencies and small businesses that need machines fast.", who: "retail offices, agencies and small businesses", nearby: ["nungambakkam", "guindy", "egmore"] },
+  { slug: "velachery", name: "Velachery", note: "Velachery mixes busy residential streets with commercial complexes, coaching institutes and offices along the MRTS line.", who: "students, coaching institutes and home offices", nearby: ["guindy", "adyar", "perungudi"] },
+  { slug: "anna-nagar", name: "Anna Nagar", note: "Anna Nagar is a planned residential and commercial area in west Chennai with clinics, schools, coaching centres and growing office space.", who: "coaching centres, clinics and remote workers", nearby: ["ambattur", "egmore", "nungambakkam"] },
+  { slug: "porur", name: "Porur", note: "Porur sits at the meeting point of Mount–Poonamallee Road and the western IT parks, with a large base of tech employees and hospitals.", who: "IT parks, hospitals and remote employees", nearby: ["guindy", "ambattur", "t-nagar"] },
+  { slug: "sholinganallur", name: "Sholinganallur", note: "Sholinganallur is at the heart of OMR's tech belt, home to large IT campuses, hostels and new apartment communities.", who: "IT campuses, project teams and hackathons", nearby: ["omr", "siruseri", "perungudi"] },
+  { slug: "perungudi", name: "Perungudi", note: "Perungudi on the northern stretch of OMR has dense office towers, BPOs and coworking spaces.", who: "BPOs, coworking spaces and project teams", nearby: ["omr", "velachery", "sholinganallur"] },
+  { slug: "tambaram", name: "Tambaram", note: "Tambaram in south Chennai has a large cluster of engineering colleges, universities and residential suburbs.", who: "colleges, exam centres and students", nearby: ["velachery", "guindy", "sholinganallur"] },
+  { slug: "ambattur", name: "Ambattur", note: "Ambattur's industrial estate and IT parks in north-west Chennai house manufacturing firms, BPOs and back-office teams.", who: "BPOs, back offices and industrial firms", nearby: ["anna-nagar", "porur", "egmore"] },
+  { slug: "nungambakkam", name: "Nungambakkam", note: "Nungambakkam is a central business address with corporate offices, consulates, media houses and event venues.", who: "corporate offices, media houses and events", nearby: ["t-nagar", "egmore", "anna-nagar"] },
+  { slug: "adyar", name: "Adyar", note: "Adyar in south Chennai combines research institutions, residential neighbourhoods and boutique offices.", who: "researchers, freelancers and boutique offices", nearby: ["velachery", "guindy", "t-nagar"] },
+  { slug: "siruseri", name: "Siruseri", note: "Siruseri's SIPCOT IT park at the southern end of OMR hosts some of the city's largest technology campuses.", who: "large IT campuses and onboarding batches", nearby: ["sholinganallur", "omr", "tambaram"] },
+  { slug: "egmore", name: "Egmore", note: "Egmore is central Chennai, close to the railway station, government offices, hotels and conference venues.", who: "conferences, hotels and government projects", nearby: ["nungambakkam", "t-nagar", "anna-nagar"] },
+];

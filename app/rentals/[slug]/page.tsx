@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { products, locations, faqs as globalFaqs, site } from "@/lib/site";
+import { products, locations, chennaiAreas, faqs as globalFaqs, site } from "@/lib/site";
 import { pageMeta, breadcrumbLd, productLd, faqLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
@@ -109,12 +109,35 @@ export default async function ProductPage({ params }: Props) {
         </div>
       </section>
 
+      <section className="section" aria-labelledby="about-title">
+        <div className="container seo-copy">
+          <h2 id="about-title" className="h2">Rent {p.name.toLowerCase()} in Chennai <em>the easy way.</em></h2>
+          <p>
+            Looking for a {p.name.toLowerCase().replace(/s$/, "")} on rent in Chennai? {site.name} offers {p.keyword.toLowerCase()} for
+            businesses, events, students and freelancers, with{" "}
+            {p.hourly
+              ? `hourly rental from ₹${p.hourly} per hour (minimum 3 hours a day, capped at ₹${p.daily} per day)`
+              : `daily rental from ₹${p.daily.toLocaleString("en-IN")} per day`}{" "}
+            and monthly plans from ₹{p.from.toLocaleString("en-IN")}. Choose from {p.brands.join(", ")}.
+          </p>
+          <p>
+            Every rental is delivered within 4 hours inside Chennai city limits, set up at your desk, and backed by free
+            on-site support and a 4-hour replacement if anything fails. Popular uses include{" "}
+            {p.idealFor.map((x) => x.toLowerCase()).join(", ")}. Businesses receive a GST invoice; individuals rent with
+            simple KYC and a refundable security deposit.
+          </p>
+        </div>
+      </section>
+
       <section className="section" aria-labelledby="where-title">
         <div className="container">
           <h2 id="where-title" className="h3">{p.keyword} near you</h2>
           <ul className="tag-list">
             {locations.map((l) => (
               <li key={l.slug}><Link href={`/locations/${l.slug}`}>{p.keyword} in {l.city}</Link></li>
+            ))}
+            {chennaiAreas.map((a) => (
+              <li key={a.slug}><Link href={`/locations/chennai/${a.slug}`}>{a.name}</Link></li>
             ))}
           </ul>
         </div>

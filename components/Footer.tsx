@@ -43,6 +43,7 @@ export default function Footer() {
           <ul>
             <li><Link href="/about">About us</Link></li>
             <li><Link href="/contact">Contact</Link></li>
+            <li><Link href="/pricing">Pricing</Link></li>
             <li><Link href="/faq">FAQ</Link></li>
             <li><a href={site.social.linkedin} rel="noopener noreferrer" target="_blank">LinkedIn</a></li>
             <li><a href={site.social.instagram} rel="noopener noreferrer" target="_blank">Instagram</a></li>

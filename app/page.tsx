@@ -1,4 +1,5 @@
-import { faqs, site } from "@/lib/site";
+import Link from "next/link";
+import { faqs, site, products, chennaiAreas } from "@/lib/site";
 import { faqLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import HeroLaptop from "@/components/home/HeroLaptop";
@@ -54,6 +55,36 @@ export default function Home() {
             </Reveal>
           </div>
           <p className="fine">*Security deposit of at least one month&apos;s rent, refunded on return. Comparison based on Core i5, 16 GB business laptops.</p>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="seo-title">
+        <div className="container seo-copy">
+          <p className="eyebrow">Laptop rental Chennai</p>
+          <h2 id="seo-title" className="h2">Rent a laptop in Chennai, <em>by the hour.</em></h2>
+          <p>
+            {site.name} is a laptop rental service in Chennai for businesses, events, students and freelancers. Rent a
+            laptop from ₹69 per hour (minimum 3 hours, capped daily), or take weekly and monthly rental plans for longer
+            projects. Our rental laptops include Dell, HP and Lenovo business laptops, Apple MacBooks, RTX gaming laptops,
+            workstations and complete desktop sets.
+          </p>
+          <p>
+            Every laptop on rent is delivered within 4 hours, set up with licensed software, and covered by free on-site
+            support and a 4-hour replacement. Companies get a GST invoice; individuals rent with simple KYC and a
+            refundable deposit.
+          </p>
+          <h3 className="h3">Rentals</h3>
+          <ul className="tag-list">
+            {products.map((p) => (
+              <li key={p.slug}><Link href={`/rentals/${p.slug}`}>{p.keyword} in Chennai</Link></li>
+            ))}
+          </ul>
+          <h3 className="h3">Laptop rental near you</h3>
+          <ul className="tag-list">
+            {chennaiAreas.map((a) => (
+              <li key={a.slug}><Link href={`/locations/chennai/${a.slug}`}>Laptop on rent in {a.name}</Link></li>
+            ))}
+          </ul>
         </div>
       </section>
 

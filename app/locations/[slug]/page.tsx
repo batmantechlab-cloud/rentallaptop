@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { locations, products, faqs, site } from "@/lib/site";
+import { locations, products, faqs, site, chennaiAreas } from "@/lib/site";
 import { pageMeta, breadcrumbLd, locationLd, faqLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
@@ -68,7 +68,10 @@ export default async function LocationPage({ params }: Props) {
           <p className="eyebrow">{l.delivery} delivery</p>
           <h2 id="areas-title" className="h2">Areas we cover in <em>{l.city}.</em></h2>
           <ul className="tag-list big">
-            {l.areas.map((a) => <li key={a}>{a}</li>)}
+            {l.areas.map((a) => {
+              const page = l.slug === "chennai" ? chennaiAreas.find((x) => x.name === a) : undefined;
+              return <li key={a}>{page ? <Link href={`/locations/${l.slug}/${page.slug}`}>{a}</Link> : a}</li>;
+            })}
           </ul>
         </div>
       </section>

@@ -66,6 +66,7 @@ export const metadata: Metadata = {
   },
   verification: {
     google: "P7qsq9mY59fVvG3O8cdq4AuUTU1Jg9Dfic25_DO6rIA",
+    other: { "msvalidate.01": "E6F54401AF33A00265C5E6D63D131C32" },
   },
   other: {
     "geo.region": "IN-TN",
