@@ -64,6 +64,9 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   },
+  verification: {
+    google: "P7qsq9mY59fVvG3O8cdq4AuUTU1Jg9Dfic25_DO6rIA",
+  },
   other: {
     "geo.region": "IN-TN",
     "geo.placename": site.address.city,

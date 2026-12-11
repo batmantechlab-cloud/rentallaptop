@@ -3,6 +3,13 @@ import { site, type Product, type Location } from "./site";
 
 export const abs = (path = "/") => new URL(path, site.url).toString();
 
+const shareImage = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  alt: `${site.name} – ${site.tagline}`,
+};
+
 export function pageMeta({
   title,
   description,
@@ -26,8 +33,9 @@ export function pageMeta({
       siteName: site.name,
       locale: "en_IN",
       type: "website",
+      images: [shareImage],
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: { card: "summary_large_image", title, description, images: [shareImage] },
   };
 }
 
@@ -39,7 +47,7 @@ export const organizationLd = () => ({
   legalName: site.legalName,
   description: site.description,
   url: site.url,
-  logo: abs("/icon.svg"),
+  logo: abs("/logo-512.png"),
   image: abs("/opengraph-image"),
   telephone: site.phone,
   email: site.email,

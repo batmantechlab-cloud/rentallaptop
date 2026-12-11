@@ -93,9 +93,7 @@ export default function HeroLaptop() {
                 <span className="camera" />
               </div>
               <div className="lid-back">
-                <span className="logo-mark big">
-                  <i />
-                </span>
+                <span className="lid-logo" aria-hidden />
               </div>
             </motion.div>
             <div className="base">

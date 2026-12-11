@@ -711,3 +711,13 @@ details[open] .plus::after { transform: rotate(0); }
   .quote-inner { padding: 22px; border-radius: 20px; }
   .chip { font-size: 11px; padding: 7px 10px; gap: 6px; }
 }
+
+/* ============ Brand logo (Rentalloop mark) ============ */
+.logo-mark,
+.site-footer .logo-mark { width: 36px; height: 36px; border-radius: 9px; background: none; display: block; flex: none; object-fit: cover; }
+.site-footer .logo-mark { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15); }
+.lid-logo {
+  display: block; width: 72px; height: 48px; opacity: 0.9; background: #fff;
+  -webkit-mask: url("/logo-mark.png") center / contain no-repeat;
+  mask: url("/logo-mark.png") center / contain no-repeat;
+}

@@ -40,9 +40,7 @@ export default function Header() {
     <header className={`site-header ${scrolled ? "is-scrolled" : ""} ${hidden && !open ? "is-hidden" : ""}`}>
       <div className="header-inner">
         <Link href="/" className="logo" aria-label={`${site.name} home`}>
-          <span className="logo-mark" aria-hidden>
-            <i />
-          </span>
+          <img className="logo-mark" src="/logo-512.png" alt="" width={36} height={36} />
           {site.name}
         </Link>
 

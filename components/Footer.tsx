@@ -8,9 +8,7 @@ export default function Footer() {
       <div className="container footer-grid">
         <div className="footer-brand">
           <Link href="/" className="logo">
-            <span className="logo-mark" aria-hidden>
-              <i />
-            </span>
+            <img className="logo-mark" src="/logo-512.png" alt="" width={36} height={36} />
             {site.name}
           </Link>
           <p>{site.tagline} Laptops, MacBooks, desktops and workstations on rent for businesses and individuals since {site.founded}.</p>
