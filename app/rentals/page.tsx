@@ -39,7 +39,7 @@ export default function Rentals() {
                 <h2>{p.keyword}</h2>
                 <p>{p.short}</p>
                 <span className="cat-price">
-                  from {p.hourly ? <><strong>₹{p.hourly}</strong>/hr</> : <><strong>₹{p.daily}</strong>/day</>} · <strong>₹{p.from.toLocaleString("en-IN")}</strong>/mo
+                  from {p.hourly ? <><strong>₹{p.hourly}</strong>/hr</> : <><strong>₹{p.daily.toLocaleString("en-IN")}</strong>/day</>} · <strong>₹{p.from.toLocaleString("en-IN")}</strong>/mo
                 </span>
                 <span className="arrow" aria-hidden>→</span>
               </Link>

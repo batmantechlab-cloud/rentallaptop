@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { products, locations, chennaiAreas, faqs as globalFaqs, site } from "@/lib/site";
+import { products, locations, chennaiAreas, faqs as globalFaqs, site, dayPrice } from "@/lib/site";
 import { pageMeta, breadcrumbLd, productLd, faqLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = products.find((x) => x.slug === slug);
   if (!p) return {};
   return pageMeta({
-    title: p.hourly ? `${p.keyword} in Chennai from ₹${p.hourly}/hour` : `${p.keyword} in Chennai from ₹${p.daily}/day`,
+    title: p.hourly ? `${p.keyword} in Chennai from ₹${p.hourly}/hour` : `${p.keyword} in Chennai from ₹${p.daily.toLocaleString("en-IN")}/day`,
     description: `${p.keyword} for businesses, events and individuals. ${p.brands.slice(0, 3).join(", ")} and more from ₹${p.from.toLocaleString("en-IN")}/month. Hourly plans, 4-hour delivery in Chennai, free setup & support.`,
     path: `/rentals/${p.slug}`,
     keywords: [p.keyword, `${p.keyword} Chennai`, `${p.name} rental`, ...p.brands.map((b) => `${b} on rent`)],
@@ -77,7 +77,7 @@ export default async function ProductPage({ params }: Props) {
                 <p className="plan-day">
                   {c.hourly
                     ? `or ₹${c.hourly}/hour · max ₹${c.dailyMax}/day`
-                    : `or ₹${Math.round(c.month * 0.25).toLocaleString("en-IN")}/day`}
+                    : `or ₹${dayPrice(c).toLocaleString("en-IN")}/day`}
                 </p>
                 <ul>
                   <li>Free delivery & setup</li>

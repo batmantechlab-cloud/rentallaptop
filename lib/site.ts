@@ -64,7 +64,7 @@ export type Product = {
   hue: number;
   intro: string;
   brands: string[];
-  configs: { name: string; spec: string; month: number; hourly?: number; dailyMax?: number }[];
+  configs: { name: string; spec: string; month: number; hourly?: number; dailyMax?: number; daily?: number }[];
   idealFor: string[];
   faqs: { q: string; a: string }[];
 };
@@ -107,10 +107,10 @@ export const products: Product[] = [
       "Apple MacBook Air and MacBook Pro with M-series chips for designers, developers, video editors and founders who want Apple performance without a ₹1.5 lakh upfront cost.",
     brands: ["MacBook Air M2", "MacBook Air M3", "MacBook Pro M3 Pro", "MacBook Pro M4 Max"],
     configs: [
-      { name: "Air", spec: "M2 · 8 GB · 256 GB · 13.6\"", month: 3499 },
-      { name: "Air Plus", spec: "M3 · 16 GB · 512 GB · 15\"", month: 4999 },
-      { name: "Pro", spec: "M3 Pro · 18 GB · 512 GB · 14\"", month: 6999 },
-      { name: "Pro Max", spec: "M4 Max · 36 GB · 1 TB · 16\"", month: 11999 },
+      { name: "Air", spec: "M2 · 8 GB · 256 GB · 13.6\"", month: 3499, daily: 699 },
+      { name: "Air Plus", spec: "M3 · 16 GB · 512 GB · 15\"", month: 4999, daily: 999 },
+      { name: "Pro", spec: "M3 Pro · 18 GB · 512 GB · 14\"", month: 6999, daily: 1399 },
+      { name: "Pro Max", spec: "M4 Max · 36 GB · 1 TB · 16\"", month: 11999, daily: 2399 },
     ],
     idealFor: ["iOS & Mac developers", "Video & photo editing", "Design studios", "Startup teams"],
     faqs: [
@@ -152,9 +152,9 @@ export const products: Product[] = [
       "Mobile and tower workstations with Intel Xeon, AMD Threadripper and NVIDIA RTX professional GPUs for CAD, BIM, simulation, AI/ML and VFX workloads.",
     brands: ["Dell Precision", "HP Z Series", "Lenovo ThinkStation"],
     configs: [
-      { name: "Mobile", spec: "Core i7 · RTX A2000 · 32 GB · 1 TB", month: 5999 },
-      { name: "Tower", spec: "Xeon W · RTX A4000 · 64 GB · 2 TB", month: 9999 },
-      { name: "AI Rig", spec: "Threadripper · RTX 6000 Ada · 128 GB", month: 24999 },
+      { name: "Mobile", spec: "Core i7 · RTX A2000 · 32 GB · 1 TB", month: 5999, daily: 1199 },
+      { name: "Tower", spec: "Xeon W · RTX A4000 · 64 GB · 2 TB", month: 9999, daily: 1999 },
+      { name: "AI Rig", spec: "Threadripper · RTX 6000 Ada · 128 GB", month: 24999, daily: 4999 },
     ],
     idealFor: ["AutoCAD, Revit, SolidWorks", "AI / ML training", "VFX & rendering", "Simulation"],
     faqs: [
@@ -174,9 +174,9 @@ export const products: Product[] = [
       "Complete desktop sets: tower or all-in-one with monitor, keyboard and mouse. The most economical way to equip call centres, exam halls, back offices and training rooms.",
     brands: ["Dell OptiPlex", "HP ProDesk", "Lenovo ThinkCentre", "iMac"],
     configs: [
-      { name: "Basic", spec: "Core i3 · 8 GB · 256 GB · 19\" monitor", month: 899 },
-      { name: "Standard", spec: "Core i5 · 16 GB · 512 GB · 22\" monitor", month: 1399 },
-      { name: "All-in-One", spec: "Core i5 · 16 GB · 512 GB · 24\" AIO", month: 1999 },
+      { name: "Basic", spec: "Core i3 · 8 GB · 256 GB · 19\" monitor", month: 899, daily: 249 },
+      { name: "Standard", spec: "Core i5 · 16 GB · 512 GB · 22\" monitor", month: 1399, daily: 399 },
+      { name: "All-in-One", spec: "Core i5 · 16 GB · 512 GB · 24\" AIO", month: 1999, daily: 549 },
     ],
     idealFor: ["Call centres & BPO", "Online exam centres", "Back-office teams", "Training rooms"],
     faqs: [
@@ -184,6 +184,9 @@ export const products: Product[] = [
     ],
   },
 ];
+
+/** Price for one day: the daily cap for hourly devices, otherwise the fixed daily rate. */
+export const dayPrice = (c: { month: number; dailyMax?: number; daily?: number }) => c.dailyMax ?? c.daily ?? Math.round(c.month / 5);
 
 export type Location = {
   slug: string;

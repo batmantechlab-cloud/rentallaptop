@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { products, tariffs, billingRules, weeklyPrice, faqs, site } from "@/lib/site";
+import { products, tariffs, billingRules, weeklyPrice, faqs, site, dayPrice } from "@/lib/site";
 import { pageMeta, breadcrumbLd, faqLd, abs } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
@@ -21,11 +21,10 @@ const crumbs = [
 ];
 
 const inr = (n: number) => `₹${Math.round(n).toLocaleString("en-IN")}`;
-const dayRate = (c: { month: number; dailyMax?: number }) => c.dailyMax ?? Math.round(c.month * 0.25);
 
 const pricingFaqs = [
   { q: "How much does it cost to rent a laptop in Chennai?", a: `A Core i5 laptop with 16 GB RAM costs ₹69 per hour (minimum 3 hours a day), at most ₹299 per day, ${inr(weeklyPrice(tariffs[0]))} per week or ₹2,999 per month at ${site.name}. Prices exclude GST.` },
-  { q: "What is the price of a MacBook on rent in Chennai?", a: "MacBook Air M2 rental starts at ₹3,499 per month. MacBook Pro M3 Pro is ₹6,999 per month and MacBook Pro M4 Max is ₹11,999 per month. Short rentals from 1 day are available." },
+  { q: "What is the price of a MacBook on rent in Chennai?", a: "MacBook Air M2 rental starts at ₹699 per day or ₹3,499 per month. MacBook Pro M3 Pro is ₹1,399 per day or ₹6,999 per month, and MacBook Pro M4 Max is ₹2,399 per day or ₹11,999 per month." },
   { q: "Is the security deposit included in the rental price?", a: "No. A refundable security deposit of at least one month's rent is collected separately and returned within 1 working day of the device coming back." },
   ...faqs.filter((f) => /GST|extend/i.test(f.q)),
 ];
@@ -108,7 +107,7 @@ export default function Pricing() {
                   {p.configs.map((c) => (
                     <tr key={c.name}>
                       <th scope="row">{c.name} <small>({c.spec})</small></th>
-                      <td>{c.hourly ? `${inr(c.hourly)} (max ${inr(dayRate(c))}/day)` : inr(dayRate(c))}</td>
+                      <td>{c.hourly ? `${inr(c.hourly)} (max ${inr(dayPrice(c))}/day)` : inr(dayPrice(c))}</td>
                       <td>{inr(c.month)}</td>
                     </tr>
                   ))}

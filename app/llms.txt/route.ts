@@ -1,4 +1,4 @@
-import { site, products, tariffs, weeklyPrice, billingRules, faqs, chennaiAreas, locations } from "@/lib/site";
+import { site, products, tariffs, dayPrice, weeklyPrice, billingRules, faqs, chennaiAreas, locations } from "@/lib/site";
 import { abs } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -26,7 +26,7 @@ export function GET() {
     ...tariffs.map((t) => `- ${t.name} laptop (${t.spec}): ${inr(t.hourly)}/hour, max ${inr(t.dailyMax)}/day, ${inr(weeklyPrice(t))}/week, ${inr(t.monthly)}/month`),
     ...products
       .filter((p) => !p.hourly)
-      .flatMap((p) => p.configs.map((c) => `- ${p.name.replace(/s$/, "")} ${c.name} (${c.spec}): ${inr(c.month)}/month`)),
+      .flatMap((p) => p.configs.map((c) => `- ${p.name.replace(/s$/, "")} ${c.name} (${c.spec}): ${inr(dayPrice(c))}/day, ${inr(c.month)}/month`)),
     "",
     "## Billing rules",
     ...billingRules.map((r) => `- ${r}`),
