@@ -7,24 +7,23 @@ const inr = (n: number) => "₹" + Math.round(n).toLocaleString("en-IN");
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, Math.round(n) || lo));
 
 /**
- * Same maths as Laptop_Rental_Pricing_Calculator.xlsx:
- * - Hourly / daily cap: MIN(hours × hourly rate, daily max) × days
- * - Weekly package: full weeks × weekly price + leftover days at the daily cap
- * - Monthly package: full 30-day months × monthly price + leftover days at the daily cap
+ * - Hourly: hours × hourly rate × days (no daily maximum)
+ * - Weekly package: full weeks × weekly price + leftover days at the hourly rate
+ * - Monthly package: full 30-day months × monthly price + leftover days at the hourly rate
  * The cheapest option is recommended.
  */
 export default function Calculator() {
-  const [id, setId] = useState(tariffs[0].id);
+  const [id, setId] = useState("i5");
   const [hours, setHours] = useState(8);
   const [days, setDays] = useState(10);
   const [qty, setQty] = useState(1);
   const tariff = tariffs.find((t) => t.id === id)!;
 
   const { daily, options, best } = useMemo(() => {
-    const daily = Math.min(hours * tariff.hourly, tariff.dailyMax);
+    const daily = hours * tariff.hourly;
     const weekly = weeklyPrice(tariff);
     const options = [
-      { id: "hourly", label: "Hourly / daily cap", how: `${inr(daily)} a day × ${days} day${days > 1 ? "s" : ""}`, total: daily * days },
+      { id: "hourly", label: "Hourly", how: `${inr(daily)} a day × ${days} day${days > 1 ? "s" : ""}`, total: daily * days },
       {
         id: "weekly",
         label: "Weekly package",
@@ -68,7 +67,7 @@ export default function Calculator() {
                     <strong>{t.name}</strong>
                     <span>{t.spec}</span>
                     <em>
-                      {inr(t.hourly)}/hr · max {inr(t.dailyMax)}/day
+                      {inr(t.hourly)}/hr · {inr(t.monthly)}/month
                     </em>
                   </label>
                 ))}
@@ -137,7 +136,6 @@ export default function Calculator() {
                 <tr>
                   <th scope="col">Configuration</th>
                   <th scope="col">Hourly</th>
-                  <th scope="col">Daily max</th>
                   <th scope="col">Weekly</th>
                   <th scope="col">Monthly</th>
                 </tr>
@@ -147,7 +145,6 @@ export default function Calculator() {
                   <tr key={t.id}>
                     <th scope="row">{t.spec.split(" · ").slice(0, 2).join(" · ")}</th>
                     <td>{inr(t.hourly)}</td>
-                    <td>{inr(t.dailyMax)}</td>
                     <td>{inr(weeklyPrice(t))}</td>
                     <td>{inr(t.monthly)}</td>
                   </tr>
@@ -183,7 +180,7 @@ export default function Calculator() {
               <div>
                 <dt>Daily charge per device</dt>
                 <dd>
-                  {inr(daily)} {daily === tariff.dailyMax ? "(daily max)" : `(${hours} h × ${inr(tariff.hourly)})`}
+                  {inr(daily)} ({hours} h × {inr(tariff.hourly)})
                 </dd>
               </div>
               {options.map((o) => (

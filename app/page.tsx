@@ -64,12 +64,12 @@ export default function Home() {
           <h2 id="seo-title" className="h2">Rent a laptop in Chennai, <em>by the hour.</em></h2>
           <p>
             {site.name} is a laptop rental service in Chennai for businesses, events, students and freelancers. Rent a
-            laptop from ₹69 per hour (minimum 3 hours, capped daily), or take weekly and monthly rental plans for longer
+            laptop from ₹49 per hour (minimum 3 hours a day), or take weekly and monthly rental plans for longer
             projects. Our rental laptops include Dell, HP and Lenovo business laptops, Apple MacBooks, RTX gaming laptops,
             workstations and complete desktop sets.
           </p>
           <p>
-            Every laptop on rent is delivered within 4 hours, set up with licensed software, and covered by free on-site
+            Every laptop on rent is delivered within 4 hours, set up and ready to use, and covered by free on-site
             support and a 4-hour replacement. Companies get a GST invoice; individuals rent with simple KYC and a
             refundable deposit.
           </p>

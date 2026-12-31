@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = products.find((x) => x.slug === slug);
   if (!p) return {};
   return pageMeta({
-    title: p.hourly ? `${p.keyword} in Chennai from ₹${p.hourly}/hour` : `${p.keyword} in Chennai from ₹${p.daily.toLocaleString("en-IN")}/day`,
+    title: p.hourly ? `${p.keyword} in Chennai from ₹${p.hourly}/hour` : `${p.keyword} in Chennai from ₹${(p.daily ?? 0).toLocaleString("en-IN")}/day`,
     description: `${p.keyword} for businesses, events and individuals. ${p.brands.slice(0, 3).join(", ")} and more from ₹${p.from.toLocaleString("en-IN")}/month. Hourly plans, 4-hour delivery in Chennai, free setup & support.`,
     path: `/rentals/${p.slug}`,
     keywords: [p.keyword, `${p.keyword} Chennai`, `${p.name} rental`, ...p.brands.map((b) => `${b} on rent`)],
@@ -76,13 +76,13 @@ export default async function ProductPage({ params }: Props) {
                 </p>
                 <p className="plan-day">
                   {c.hourly
-                    ? `or ₹${c.hourly}/hour · max ₹${c.dailyMax}/day`
+                    ? `or ₹${c.hourly}/hour`
                     : `or ₹${dayPrice(c).toLocaleString("en-IN")}/day`}
                 </p>
                 <ul>
                   <li>Free delivery & setup</li>
                   <li>4-hour replacement</li>
-                  <li>Licensed OS + antivirus</li>
+                  <li>Antivirus included</li>
                 </ul>
               </Reveal>
             ))}
@@ -116,8 +116,8 @@ export default async function ProductPage({ params }: Props) {
             Looking for a {p.name.toLowerCase().replace(/s$/, "")} on rent in Chennai? {site.name} offers {p.keyword.toLowerCase()} for
             businesses, events, students and freelancers, with{" "}
             {p.hourly
-              ? `hourly rental from ₹${p.hourly} per hour (minimum 3 hours a day, capped at ₹${p.daily} per day)`
-              : `daily rental from ₹${p.daily.toLocaleString("en-IN")} per day`}{" "}
+              ? `hourly rental from ₹${p.hourly} per hour (minimum 3 hours a day)`
+              : `daily rental from ₹${(p.daily ?? 0).toLocaleString("en-IN")} per day`}{" "}
             and monthly plans from ₹{p.from.toLocaleString("en-IN")}. Choose from {p.brands.join(", ")}.
           </p>
           <p>

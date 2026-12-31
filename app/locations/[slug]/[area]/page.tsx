@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!f) return {};
   const { l, a } = f;
   return pageMeta({
-    title: `Laptop on Rent in ${a.name}, ${l.city} from ₹69/hour`,
+    title: `Laptop on Rent in ${a.name}, ${l.city} from ₹49/hour`,
     description: `Rent a laptop, MacBook or desktop in ${a.name}, ${l.city}. Delivery within ${l.delivery}, hourly, daily, weekly & monthly rental plans, free setup and GST invoice. Call ${site.phone}.`,
     path: `/locations/${l.slug}/${a.slug}`,
     keywords: [`laptop on rent in ${a.name}`, `laptop rental ${a.name}`, `rent laptop ${a.name} ${l.city}`, `MacBook on rent ${a.name}`, `desktop rental ${a.name}`],
@@ -52,7 +52,7 @@ export default async function AreaPage({ params }: Props) {
   ];
   const areaFaqs = [
     { q: `How fast can I get a rental laptop in ${a.name}?`, a: `Orders confirmed before 2 PM are usually delivered to ${a.name} within ${l.delivery}, with setup at your desk or home.` },
-    { q: `What is the laptop rental price in ${a.name}?`, a: `Laptops start at ₹69 per hour (minimum 3 hours a day), capped at ₹299 per day, or ₹2,999 per month for a Core i5 with 16 GB RAM. Prices exclude GST.` },
+    { q: `What is the laptop rental price in ${a.name}?`, a: `Laptops start at ₹49 per hour (minimum 3 hours a day), or ₹1,800 per month for a Core i3 or i5. Prices exclude GST.` },
     { q: `Can individuals and students rent a laptop in ${a.name}?`, a: `Yes. Students, freelancers and individuals in ${a.name} can rent with Aadhaar or passport, PAN and a refundable security deposit.` },
     ...faqs.slice(2, 5),
   ];
@@ -99,12 +99,12 @@ export default async function AreaPage({ params }: Props) {
           <h2 id="area-why" className="h2">Laptop rental for {a.who} in {a.name}</h2>
           <p>
             Need a laptop for rent in {a.name} for a day, a week or a full project? {site.name} rents business laptops
-            (Core i5 and i7), Apple MacBooks, RTX gaming laptops, workstations and complete desktop sets across {a.name} and
-            the rest of {l.city}. Pay by the hour from ₹69, with a daily cap, or choose weekly and monthly plans for longer
+            (Core i3, i5 and i7), Apple MacBooks, RTX gaming laptops, workstations and complete desktop sets across {a.name} and
+            the rest of {l.city}. Pay by the hour from ₹49, or choose weekly and monthly plans for longer
             rentals.
           </p>
           <p>
-            Every rental laptop arrives with a licensed OS, antivirus and the software you ask for, and comes with free
+            Every rental laptop arrives with antivirus and the software you ask for, and comes with free
             on-site support. If anything fails, we replace it within {l.delivery}. Businesses get a GST invoice for input
             tax credit; individuals only need simple KYC and a refundable deposit.
           </p>

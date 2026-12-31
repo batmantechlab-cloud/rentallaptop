@@ -132,7 +132,7 @@ function HeroCopy() {
         <em>Delivered in 4 hours.</em>
       </h1>
       <p className="hero-sub">
-        Business laptops, MacBooks, desktops, workstations, with free setup, on-site support and GST invoicing. Plans from ₹69/hour.
+        Business laptops, MacBooks, desktops, workstations, with free setup, on-site support and GST invoicing. Plans from ₹49/hour.
       </p>
       <div className="hero-actions">
         <Magnetic href="/contact">Get a free quote</Magnetic>
@@ -185,7 +185,7 @@ function ScreenUI({ stage }: { stage: number }) {
         </div>
         <div className="sui-card">
           <small>Today&apos;s rent · 8 hrs</small>
-          <strong className="sui-big">₹7,475</strong>
+          <strong className="sui-big">₹9,800</strong>
           <small className="ok">Billed by the hour · GST invoice</small>
         </div>
         <div className="sui-card">

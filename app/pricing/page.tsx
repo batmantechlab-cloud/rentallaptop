@@ -10,7 +10,7 @@ import Magnetic from "@/components/Magnetic";
 export const metadata = pageMeta({
   title: "Laptop Rental Price in Chennai: Hourly, Daily, Weekly & Monthly",
   description:
-    "Laptop rental prices in Chennai: Core i5 from ₹69/hour (max ₹299/day, ₹2,999/month), Core i7 from ₹99/hour, RTX from ₹129/hour. MacBook, workstation and desktop rental prices too.",
+    "Laptop rental prices in Chennai: Core i3 and i5 from ₹49/hour (₹1,800/month), Core i7 from ₹79/hour, RTX from ₹99/hour. MacBook, workstation and desktop rental prices too.",
   path: "/pricing",
   keywords: ["laptop rental price Chennai", "laptop on rent price", "laptop rent per day", "laptop rent per month", "MacBook rental price"],
 });
@@ -23,7 +23,7 @@ const crumbs = [
 const inr = (n: number) => `₹${Math.round(n).toLocaleString("en-IN")}`;
 
 const pricingFaqs = [
-  { q: "How much does it cost to rent a laptop in Chennai?", a: `A Core i5 laptop with 16 GB RAM costs ₹69 per hour (minimum 3 hours a day), at most ₹299 per day, ${inr(weeklyPrice(tariffs[0]))} per week or ₹2,999 per month at ${site.name}. Prices exclude GST.` },
+  { q: "How much does it cost to rent a laptop in Chennai?", a: `A Core i5 laptop with 16 GB RAM costs ₹49 per hour (minimum 3 hours a day), ${inr(weeklyPrice(tariffs.find((t) => t.id === "i5")!))} per week or ₹1,800 per month at ${site.name}. Prices exclude GST.` },
   { q: "What is the price of a MacBook on rent in Chennai?", a: "MacBook Air M2 rental starts at ₹699 per day or ₹3,499 per month. MacBook Pro M3 Pro is ₹1,399 per day or ₹6,999 per month, and MacBook Pro M4 Max is ₹2,399 per day or ₹11,999 per month." },
   { q: "Is the security deposit included in the rental price?", a: "No. A refundable security deposit of at least one month's rent is collected separately and returned within 1 working day of the device coming back." },
   ...faqs.filter((f) => /GST|extend/i.test(f.q)),
@@ -75,14 +75,13 @@ export default function Pricing() {
             <table className="tariff-table">
               <caption>Laptops billed by the hour (minimum 3 hours per day)</caption>
               <thead>
-                <tr><th scope="col">Laptop</th><th scope="col">Per hour</th><th scope="col">Max per day</th><th scope="col">Per week</th><th scope="col">Per month</th></tr>
+                <tr><th scope="col">Laptop</th><th scope="col">Per hour</th><th scope="col">Per week</th><th scope="col">Per month</th></tr>
               </thead>
               <tbody>
                 {tariffs.map((t) => (
                   <tr key={t.id}>
                     <th scope="row">{t.name} <small>({t.spec})</small></th>
                     <td>{inr(t.hourly)}</td>
-                    <td>{inr(t.dailyMax)}</td>
                     <td>{inr(weeklyPrice(t))}</td>
                     <td>{inr(t.monthly)}</td>
                   </tr>
@@ -107,7 +106,7 @@ export default function Pricing() {
                   {p.configs.map((c) => (
                     <tr key={c.name}>
                       <th scope="row">{c.name} <small>({c.spec})</small></th>
-                      <td>{c.hourly ? `${inr(c.hourly)} (max ${inr(dayPrice(c))}/day)` : inr(dayPrice(c))}</td>
+                      <td>{c.hourly ? inr(c.hourly) : inr(dayPrice(c))}</td>
                       <td>{inr(c.month)}</td>
                     </tr>
                   ))}

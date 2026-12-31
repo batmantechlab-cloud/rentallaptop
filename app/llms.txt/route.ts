@@ -23,7 +23,7 @@ export function GET() {
     "- Documents: businesses need GST certificate, company PAN and a purchase order; individuals need Aadhaar or passport, PAN and a refundable deposit",
     "",
     "## Prices (INR, excluding GST)",
-    ...tariffs.map((t) => `- ${t.name} laptop (${t.spec}): ${inr(t.hourly)}/hour, max ${inr(t.dailyMax)}/day, ${inr(weeklyPrice(t))}/week, ${inr(t.monthly)}/month`),
+    ...tariffs.map((t) => `- ${t.name} laptop (${t.spec}): ${inr(t.hourly)}/hour, ${inr(weeklyPrice(t))}/week, ${inr(t.monthly)}/month`),
     ...products
       .filter((p) => !p.hourly)
       .flatMap((p) => p.configs.map((c) => `- ${p.name.replace(/s$/, "")} ${c.name} (${c.spec}): ${inr(dayPrice(c))}/day, ${inr(c.month)}/month`)),
